@@ -127,7 +127,7 @@ class App(tk.Tk):
         from datetime import datetime
 
         # Дата окончания работы программы
-        expiration_date = datetime(2026, 1, 20)
+        expiration_date = datetime(2026, 6, 1)
         current_date = datetime.now()
 
         if current_date > expiration_date:
@@ -1653,7 +1653,7 @@ class App(tk.Tk):
         templates_scrollbar.pack(side="right", fill="y")
         templates_listbox.configure(yscrollcommand=templates_scrollbar.set)
 
-        # Кнопки управления
+        # Кнопки управления шаблонами (под списком) - будут созданы после определения функций
         left_btn_frame = ttk.Frame(left_frame)
         left_btn_frame.pack(fill="x", pady=(5, 0))
 
@@ -1696,26 +1696,94 @@ class App(tk.Tk):
 
         # Словарь: техническое_название -> (человекопонятное_название, группа)
         field_labels = {
-            # Личные данные
+            # ═══ ПРОТОКОЛ И ПРОЦЕСС ═══
+            "protocol_number": ("Номер протокола", "Протокол"),
+            "violation_date": ("Дата правонарушения", "Даты"),
+            "violation_time": ("Время правонарушения", "Даты"),
+            "offense_address": ("Адрес правонарушения", "Адреса"),
+            "delivery_date": ("Дата вручения", "Даты"),
+            "delivery_time": ("Время вручения", "Даты"),
+            "detention_date": ("Дата задержания", "Даты"),
+            "detention_time": ("Время задержания", "Даты"),
+            "protocol_date": ("Дата составления протокола", "Даты"),
+            "protocol_time": ("Время составления протокола", "Даты"),
+            "protocol_acquaintance_date": ("Дата ознакомления с протоколом", "Даты"),
+            "protocol_acquaintance_time": ("Время ознакомления с протоколом", "Даты"),
+            "hearing_date": ("Дата рассмотрения дела", "Даты"),
+            "hearing_time": ("Время рассмотрения дела", "Даты"),
+            "penalty_decision_date": ("Дата вынесения постановления", "Даты"),
+            "penalty_decision_time": ("Время вынесения постановления", "Даты"),
+            "penalty_amount": ("Размер штрафа", "Процесс"),
+
+            # ═══ ЛИЧНЫЕ ДАННЫЕ ПРАВОНАРУШИТЕЛЯ ═══
+            "offender_gender": ("Пол правонарушителя", "Личные данные"),
+            "offender_marital_status": ("Семейное положение", "Личные данные"),
             "offender_surname": ("Фамилия правонарушителя", "Личные данные"),
             "offender_name": ("Имя правонарушителя", "Личные данные"),
             "offender_patronymic": ("Отчество правонарушителя", "Личные данные"),
-            "offender_citizenship": ("Гражданство", "Личные данные"),
+            "offender_initials": ("Инициалы правонарушителя", "Личные данные"),
             "offender_birthdate": ("Дата рождения", "Личные данные"),
-            # Работа
+            "offender_birthplace": ("Место рождения", "Личные данные"),
+            "offender_citizenship": ("Гражданство", "Личные данные"),
+            "offender_children": ("Наличие детей", "Личные данные"),
+
+            # ═══ ДОКУМЕНТЫ ═══
+            "offender_id_document": ("Документ удостоверяющий личность (полное название)", "Документы"),
+            "offender_id_document_type": ("Тип документа", "Документы"),
+            "offender_id_document_series": ("Серия документа", "Документы"),
+            "offender_id_document_number": ("Номер документа", "Документы"),
+            "offender_id_document_issue_date": ("Дата выдачи документа", "Документы"),
+            "offender_id_document_issued_by": ("Кем выдан документ", "Документы"),
+            "patent_type": ("Тип патента/разрешения", "Документы"),
+            "work_patent_status": ("Статус патента", "Документы"),
+
+            # ═══ АДРЕСА И МЕСТА ═══
+            "offender_registration": ("Место регистрации", "Адреса"),
+            "offender_residence": ("Место фактического проживания", "Адреса"),
+            "migration_registration_address": ("Адрес миграционной регистрации", "Адреса"),
+
+            # ═══ РАБОТА И ТРУДОУСТРОЙСТВО ═══
+            "offender_workplace": ("Место работы (официальное)", "Работа"),
+            "offender_jobtitle": ("Должность (официальная)", "Работа"),
             "offender_caught_workplace": ("Место работы (где застали)", "Работа"),
             "offender_caught_job": ("Должность (где застали)", "Работа"),
-            "offender_stated_job": ("Должность (со слов)", "Работа"),
-            # Документы
-            "patent_type": ("Тип патента", "Документы"),
-            "work_patent_status": ("Статус патента", "Документы"),
-            # Адреса
-            "offender_registration": ("Место регистрации", "Адреса"),
-            "violation_address": ("Адрес правонарушения", "Адреса"),
-            # Даты
-            "violation_date": ("Дата правонарушения", "Даты"),
-            "protocol_date": ("Дата протокола", "Даты"),
-            "arrival_date": ("Дата прибытия в РФ", "Даты"),
+            "offender_stated_job": ("Должность (со слов правонарушителя)", "Работа"),
+
+            # ═══ МИГРАЦИЯ ═══
+            "arrival_date": ("Дата прибытия в РФ", "Миграция"),
+            "arrival_checkpoint": ("Пункт пропуска (прибытие)", "Миграция"),
+            "migration_registration_status": ("Статус миграционного учета", "Миграция"),
+            "migration_purpose": ("Цель пребывания в РФ", "Миграция"),
+            "evasion_date": ("Дата уклонения от выезда", "Миграция"),
+
+            # ═══ АДМИНИСТРАТИВНАЯ ИСТОРИЯ ═══
+            "offender_admin_history": ("Административная история", "История"),
+            "offender_criminal_history": ("Судимость", "История"),
+            "previous_admin_liability_date": ("Дата предыдущего админ. наказания", "История"),
+
+            # ═══ ОБСТОЯТЕЛЬСТВА ═══
+            "mitigating_circumstances": ("Смягчающие обстоятельства", "Обстоятельства"),
+            "aggravating_circumstances": ("Отягчающие обстоятельства", "Обстоятельства"),
+
+            # ═══ ДОПОЛНИТЕЛЬНАЯ ИНФОРМАЦИЯ ═══
+            "offender_explanation": ("Объяснение правонарушителя", "Дополнительно"),
+            "fabula_text": ("Фабула правонарушения", "Дополнительно"),
+            "attachments": ("Приложения к протоколу", "Дополнительно"),
+            "other_info": ("Дополнительная информация", "Дополнительно"),
+
+            # ═══ РУКОВОДИТЕЛИ (для шаблонов) ═══
+            "chief_position": ("Должность начальника ОП", "Руководители"),
+            "chief_rank": ("Звание начальника ОП", "Руководители"),
+            "chief_surname": ("Фамилия начальника ОП", "Руководители"),
+            "chief_initials": ("Инициалы начальника ОП", "Руководители"),
+            "police_chief_position": ("Должность начальника полиции", "Руководители"),
+            "police_chief_rank": ("Звание начальника полиции", "Руководители"),
+            "police_chief_surname": ("Фамилия начальника полиции", "Руководители"),
+            "police_chief_initials": ("Инициалы начальника полиции", "Руководители"),
+            "detention_chief_position": ("Должность начальника ЦВСИГ", "Руководители"),
+            "detention_chief_rank": ("Звание начальника ЦВСИГ", "Руководители"),
+            "detention_chief_surname": ("Фамилия начальника ЦВСИГ", "Руководители"),
+            "detention_chief_initials": ("Инициалы начальника ЦВСИГ", "Руководители"),
         }
 
         # Группируем поля
@@ -1728,7 +1796,7 @@ class App(tk.Tk):
         # Создаём список для Combobox
         field_choices = []
         field_map = {}
-        for group_name in ["Личные данные", "Работа", "Документы", "Адреса", "Даты"]:
+        for group_name in ["Протокол", "Личные данные", "Работа", "Документы", "Адреса", "Даты", "Процесс", "Миграция", "История", "Обстоятельства", "Дополнительно", "Руководители"]:
             if group_name in grouped_fields:
                 field_choices.append(f"━━━ {group_name} ━━━")
                 for field_name, label in sorted(grouped_fields[group_name], key=lambda x: x[1]):
@@ -1883,27 +1951,51 @@ class App(tk.Tk):
                 messagebox.showinfo("Успех", "Шаблон удалён")
                 load_templates(article_filter_var.get())
 
+        def on_edit_template():
+            """Изменить выбранный шаблон"""
+            selection = templates_listbox.curselection()
+            if not selection:
+                messagebox.showwarning("Предупреждение", "Выберите шаблон для редактирования")
+                return
+
+            idx = selection[0]
+            template_id, name, _, _ = templates_data[idx]
+
+            # Получаем текущий текст из редактора
+            new_content = text_widget.get("1.0", "end-1c").strip()
+            if not new_content:
+                messagebox.showwarning("Предупреждение", "Введите текст шаблона")
+                return
+
+            # Обновляем в базе данных
+            now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+            with conn() as c:
+                c.execute(
+                    "UPDATE fabula_templates SET content=?, updated_at=? WHERE id=?",
+                    (new_content, now, template_id)
+                )
+
+            messagebox.showinfo("Успех", f"Шаблон \"{name}\" обновлён")
+            load_templates(article_filter_var.get())
+
+        # ===== СОЗДАНИЕ КНОПОК УПРАВЛЕНИЯ =====
+        ttk.Button(left_btn_frame, text="Создать", command=on_create_template).pack(fill="x", pady=2)
+        ttk.Button(left_btn_frame, text="Изменить", command=on_edit_template).pack(fill="x", pady=2)
+        ttk.Button(left_btn_frame, text="Удалить", command=on_delete_template).pack(fill="x", pady=2)
+
         # ===== ПРИВЯЗКИ СОБЫТИЙ =====
         templates_listbox.bind("<<ListboxSelect>>", on_template_select)
         article_filter_cb.bind("<<ComboboxSelected>>", lambda e: load_templates(article_filter_var.get()))
         text_widget.bind("<KeyRelease>", lambda e: update_preview())
 
-        # Кнопки внизу под полем шаблонов (вертикально)
+        # Кнопки внизу
         bottom_frame = ttk.Frame(win)
         bottom_frame.pack(fill="x", padx=10, pady=(0, 10))
-
-        # Левая часть - кнопки управления шаблонами (вертикально)
-        left_bottom_frame = ttk.Frame(bottom_frame)
-        left_bottom_frame.pack(side="left", fill="y")
-        
-        ttk.Button(left_bottom_frame, text="Создать", command=on_create_template).pack(fill="x", pady=2)
-        ttk.Button(left_bottom_frame, text="Удалить", command=on_delete_template).pack(fill="x", pady=2)
 
         # Правая часть - основные кнопки
         right_bottom_frame = ttk.Frame(bottom_frame)
         right_bottom_frame.pack(side="right")
 
-        ttk.Button(right_bottom_frame, text="Сохранить в БД", command=on_save_template).pack(side="right", padx=2)
         ttk.Button(right_bottom_frame, text="Применить", command=on_apply).pack(side="right", padx=2)
         ttk.Button(right_bottom_frame, text="Отмена", command=win.destroy).pack(side="right", padx=2)
 

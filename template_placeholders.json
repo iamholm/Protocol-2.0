@@ -1,0 +1,48 @@
+{
+  "by_template": {
+    "ИНФОРМАЦИОННАЯ СПРАВКА.docx": [],
+    "КВИТАНЦИЯ.docx": [
+      "QR"
+    ],
+    "ОБЛОЖКА.docx": [],
+    "ОБЪЯСНЕНИЕ.docx": [],
+    "ПОСТАНОВЛЕНИЕ 18.10 ВЫДВОРЕНИЕ.docx": [],
+    "ПОСТАНОВЛЕНИЕ 18.10 САМОВЫЕЗД.docx": [],
+    "ПОСТАНОВЛЕНИЕ 18.8-3.1 ВЫДВОРЕНИЕ.docx": [],
+    "ПОСТАНОВЛЕНИЕ 18.8-3.1 САМОВЫЕЗД.docx": [
+      "migration_registration_status"
+    ],
+    "ПОСТАНОВЛЕНИЕ 18.8-5 ВЫДВОРЕНИЕ.docx": [],
+    "ПОСТАНОВЛЕНИЕ 18.8-5 САМОВЫЕЗД.docx": [],
+    "ПРОТОКОЛ АЗ.docx": [],
+    "ПРОТОКОЛ АП 18.10-2.docx": [],
+    "ПРОТОКОЛ АП 18.8-3.1.docx": [
+      "migration_registration_status"
+    ],
+    "ПРОТОКОЛ АП 18.8-5.docx": [],
+    "РАПОРТ О ВЫЯВЛЕНИИ 18.10.docx": [],
+    "РАПОРТ О ВЫЯВЛЕНИИ 18.8-3.1.docx": [],
+    "РАПОРТ О ВЫЯВЛЕНИИ 18.8-5.docx": [],
+    "РАПОРТ ЦВСИГ.docx": [],
+    "РАСПИСКА НАЧАЛЬНИК.docx": [],
+    "РАСПИСКА РУССКИЙ ЯЗЫК.docx": [
+      "protocol_date"
+    ],
+    "РАСПИСКА.docx": [
+      "offender_birthdate",
+      "offender_name",
+      "offender_patronymic",
+      "offender_surname"
+    ],
+    "ХОДАТАЙСТВО.docx": []
+  },
+  "all_unique": [
+    "QR",
+    "migration_registration_status",
+    "offender_birthdate",
+    "offender_name",
+    "offender_patronymic",
+    "offender_surname",
+    "protocol_date"
+  ]
+}

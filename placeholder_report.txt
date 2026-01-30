@@ -1,0 +1,200 @@
+================================================================================
+ПРОВЕРКА ПЛЕЙСХОЛДЕРОВ В ШАБЛОНАХ
+================================================================================
+
+[FILE] ИНФОРМАЦИОННАЯ СПРАВКА.docx
+--------------------------------------------------------------------------------
+   [OK] Найдено полей: 19
+      - arrival_checkpoint
+      - arrival_date
+      - employee_initials
+      - employee_position
+      - employee_rank
+      ... и ещё 14
+
+[FILE] ОБЪЯСНЕНИЕ.docx
+--------------------------------------------------------------------------------
+   [OK] Найдено полей: 22
+      - employee_initials
+      - employee_position
+      - employee_rank
+      - employee_surname
+      - offender_birthdate
+      ... и ещё 17
+
+[FILE] ПОСТАНОВЛЕНИЕ 18.10 ВЫДВОРЕНИЕ.docx
+--------------------------------------------------------------------------------
+   [OK] Найдено полей: 46
+      - aggravating_circumstances
+      - arrival_checkpoint
+      - arrival_date
+      - chief_initials
+      - chief_position
+      ... и ещё 41
+   [WARN] ОТСУТСТВУЮТ в config.ALL_FIELDS (1):
+      [!] violation_address
+
+[FILE] ПОСТАНОВЛЕНИЕ 18.10 САМОВЫЕЗД.docx
+--------------------------------------------------------------------------------
+   [OK] Найдено полей: 49
+      - aggravating_circumstances
+      - arrival_checkpoint
+      - arrival_date
+      - chief_initials
+      - chief_position
+      ... и ещё 44
+   [WARN] ОТСУТСТВУЮТ в config.ALL_FIELDS (1):
+      [!] violation_address
+
+[FILE] ПОСТАНОВЛЕНИЕ 18.8-3.1 ВЫДВОРЕНИЕ.docx
+--------------------------------------------------------------------------------
+   [OK] Найдено полей: 45
+      - aggravating_circumstances
+      - arrival_checkpoint
+      - arrival_date
+      - chief_initials
+      - chief_position
+      ... и ещё 40
+   [WARN] ОТСУТСТВУЮТ в config.ALL_FIELDS (1):
+      [!] violation_address
+
+[FILE] ПОСТАНОВЛЕНИЕ 18.8-3.1 САМОВЫЕЗД.docx
+--------------------------------------------------------------------------------
+   [OK] Найдено полей: 48
+      - aggravating_circumstances
+      - arrival_checkpoint
+      - arrival_date
+      - chief_initials
+      - chief_position
+      ... и ещё 43
+   [WARN] ОТСУТСТВУЮТ в config.ALL_FIELDS (1):
+      [!] violation_address
+
+[FILE] ПОСТАНОВЛЕНИЕ 18.8-5 ВЫДВОРЕНИЕ.docx
+--------------------------------------------------------------------------------
+   [OK] Найдено полей: 45
+      - aggravating_circumstances
+      - arrival_checkpoint
+      - arrival_date
+      - chief_initials
+      - chief_position
+      ... и ещё 40
+   [WARN] ОТСУТСТВУЮТ в config.ALL_FIELDS (1):
+      [!] violation_address
+
+[FILE] ПОСТАНОВЛЕНИЕ 18.8-5 САМОВЫЕЗД.docx
+--------------------------------------------------------------------------------
+   [OK] Найдено полей: 48
+      - aggravating_circumstances
+      - arrival_checkpoint
+      - arrival_date
+      - chief_initials
+      - chief_position
+      ... и ещё 43
+   [WARN] ОТСУТСТВУЮТ в config.ALL_FIELDS (1):
+      [!] violation_address
+
+[FILE] ПРОТОКОЛ  АП 18.10.docx
+--------------------------------------------------------------------------------
+   [OK] Найдено полей: 41
+      - arrival_checkpoint
+      - arrival_date
+      - attachments
+      - employee_initials
+      - employee_position
+      ... и ещё 36
+   [WARN] ОТСУТСТВУЮТ в config.ALL_FIELDS (1):
+      [!] violation_address
+
+[FILE] ПРОТОКОЛ  АП 18.8-3.1.docx
+--------------------------------------------------------------------------------
+   [OK] Найдено полей: 40
+      - arrival_checkpoint
+      - arrival_date
+      - attachments
+      - employee_initials
+      - employee_position
+      ... и ещё 35
+   [WARN] ОТСУТСТВУЮТ в config.ALL_FIELDS (1):
+      [!] violation_address
+
+[FILE] ПРОТОКОЛ  АП 18.8-5.docx
+--------------------------------------------------------------------------------
+   [OK] Найдено полей: 41
+      - arrival_checkpoint
+      - arrival_date
+      - attachments
+      - employee_initials
+      - employee_position
+      ... и ещё 36
+   [WARN] ОТСУТСТВУЮТ в config.ALL_FIELDS (1):
+      [!] violation_address
+
+[FILE] РАПОРТ ЦВСИГ.docx
+--------------------------------------------------------------------------------
+   [OK] Найдено полей: 18
+      - chief_initials
+      - chief_position
+      - chief_rank
+      - chief_surname
+      - detention_chief_initials
+      ... и ещё 13
+
+[FILE] РАСПИСКА НАЧАЛЬНИК.docx
+--------------------------------------------------------------------------------
+   [OK] Найдено полей: 4
+      - chief_initials
+      - chief_position
+      - chief_rank
+      - chief_surname
+
+[FILE] РАСПИСКА.docx
+--------------------------------------------------------------------------------
+   [OK] Найдено полей: 4
+      - offender_birthdate
+      - offender_name
+      - offender_patronymic
+      - offender_surname
+
+[FILE] ХОДАТАЙСТВО.docx
+--------------------------------------------------------------------------------
+   [OK] Найдено полей: 15
+      - chief_initials
+      - chief_position
+      - chief_rank
+      - chief_surname
+      - offender_birthdate
+      ... и ещё 10
+
+================================================================================
+ИТОГОВАЯ СТАТИСТИКА
+================================================================================
+Всего проверено шаблонов: 15
+Всего уникальных плейсхолдеров: 71
+Доступных полей в приложении: 113
+
+[WARN] ПЛЕЙСХОЛДЕРЫ БЕЗ ОПРЕДЕЛЕНИЯ (1):
+   [!] violation_address
+
+[INFO] Поля, которые НЕ используются в шаблонах (43):
+   - detention_date
+   - detention_time
+   - employee_id
+   - manager_cvsig_id
+   - manager_op_id
+   - manager_umvd_id
+   - migration_registration_address
+   - offender_fio_acc
+   - offender_fio_dat
+   - offender_fio_gen
+   - offender_fio_ins
+   - offender_fio_pre
+   - offender_gender
+   - offender_id_document_issue_date
+   - offender_id_document_issued_by
+   - offender_id_document_number
+   - offender_id_document_series
+   - offender_id_document_type
+   - offender_name_acc
+   - offender_name_dat
+   ... и ещё 23
