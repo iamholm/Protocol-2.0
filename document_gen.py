@@ -199,6 +199,46 @@ def ru_pre(s):
     return _ru_inflect_text(s, "loct")
 
 
+# ==================== ФИЛЬТР ГЕНДЕРНОЙ АДАПТАЦИИ ====================
+
+def gender(value: str, gender_value: str | None = None) -> str:
+    """
+    Jinja2 фильтр для выбора гендерной формы слова.
+
+    Args:
+        value: Строка в формате "мужская_форма|женская_форма"
+        gender_value: Пол из offender_gender ("мужской" или "женский")
+
+    Returns:
+        Соответствующая форма слова
+
+    Examples:
+        {{ "его|её"|gender(offender_gender) }}  → "её" если пол женский
+        {{ "был|была"|gender(offender_gender) }} → "была" если пол женский
+        {{ "задержан|задержана"|gender(offender_gender) }} → "задержана" если пол женский
+    """
+    # Разбиваем по разделителю
+    parts = value.split("|")
+
+    # Если нет разделителя или неправильный формат - возвращаем как есть
+    if len(parts) != 2:
+        return value
+
+    male_form, female_form = parts
+
+    # Определяем пол
+    if not gender_value:
+        return male_form  # По умолчанию мужской род
+
+    gender_clean = gender_value.strip().lower()
+
+    # Если женский пол - возвращаем женскую форму
+    if gender_clean.startswith("ж"):  # "женский"
+        return female_form
+    else:
+        return male_form
+
+
 # ==================== ГЕНЕРАЦИЯ QR-КОДА ====================
 
 def generate_payment_qr(ctx: dict, tpl) -> InlineImage:
@@ -282,6 +322,9 @@ def render_docx(tpl_path: Path, ctx: dict, out_path: Path):
     env.filters["ru_acc"] = ru_acc
     env.filters["ru_ins"] = ru_ins
     env.filters["ru_pre"] = ru_pre
+
+    # Регистрируем фильтр для гендерной адаптации
+    env.filters["gender"] = gender
 
     # Регистрируем фильтры для ФИО
     env.filters["ru_surn"] = ru_surn

@@ -156,17 +156,40 @@ def _gender_key(s: str) -> str:
 # ==================== ПОИСК ПЛЕЙСХОЛДЕРОВ В DOCX ====================
 
 def discover_placeholders_in_docx(path: Path) -> set:
-    """Находит все плейсхолдеры {{ field_name }} в docx-файле"""
+    """
+    Находит все плейсхолдеры {{ field_name }} в docx-файле.
+
+    Новая реализация: собирает весь текст документа (что автоматически
+    склеивает разбитые Word'ом XML-элементы), затем находит все плейсхолдеры
+    через regex. Поддерживает фильтры Jinja2 (например {{var|lowfirst}}).
+
+    Проблема старого подхода: Word разбивает текст {{variable}} на несколько
+    <w:t> элементов, что приводило к пропуску большинства плейсхолдеров.
+    """
+    from docx import Document
+
     names = set()
     try:
-        with zipfile.ZipFile(path) as z:
-            for p in z.namelist():
-                if p.startswith("word/") and p.endswith(".xml"):
-                    data = z.read(p).decode("utf-8", "ignore")
-                    for m in re.finditer(r"\{\{\s*([a-zA-Z0-9_]+)\s*\}\}", data):
-                        names.add(m.group(1))
+        doc = Document(str(path))
+
+        # Собираем весь текст из всех параграфов
+        # paragraph.text автоматически склеивает разбитые XML элементы
+        full_text = '\n'.join([paragraph.text for paragraph in doc.paragraphs])
+
+        # Ищем плейсхолдеры в формате {{variable}} или {{variable|filter}}
+        # Regex: {{ + пробелы + имя переменной + опционально |filter + пробелы + }}
+        pattern = r'\{\{\s*([a-zA-Z_][a-zA-Z0-9_]*(?:\|[a-zA-Z_][a-zA-Z0-9_]*)?)\s*\}\}'
+
+        for match in re.finditer(pattern, full_text):
+            placeholder = match.group(1)
+            # Убираем фильтр, оставляем только имя переменной
+            if '|' in placeholder:
+                placeholder = placeholder.split('|')[0]
+            names.add(placeholder)
+
     except Exception:
         pass
+
     return names
 
 
