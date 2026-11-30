@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Гостевой дом «Усадьба» в Калязине — премиальный отдых на берегу Волги. Номера люкс, ресторан, сауна с бассейном, вейкбординг, рыбалка, проведение свадеб.">
+    <meta name="keywords" content="усадьба калязин, отдых на волге, гостевой дом тверская область, отель калязин, сауна бассейн, вейкбординг волга">
+    <title>Усадьба Калязин | Гостевой дом на берегу Волги</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           CSS CUSTOM PROPERTIES & RESET
+           ============================================ */
+        :root {
+            /* Color Palette - Nature inspired */
+            --color-primary: #2D5A4A;      /* Deep forest green */
+            --color-primary-light: #4A7C6B;
+            --color-secondary: #8B7355;    /* Warm wood brown */
+            --color-accent: #D4A574;       /* Golden sand */
+            --color-water: #5B8A9F;        /* Volga water blue */
+            --color-sky: #E8F1F5;          /* Light sky */
+            --color-cream: #F9F7F3;        /* Warm cream */
+            --color-white: #FFFFFF;
+            --color-text-dark: #1A1A1A;
+            --color-text-medium: #4A4A4A;
+            --color-text-light: #7A7A7A;
+            
+            /* Typography */
+            --font-heading: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --spacing-2xl: 5rem;
+            --spacing-3xl: 8rem;
+            
+            /* Transitions */
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+            
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 16px;
+            --radius-full: 50%;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            background-color: var(--color-cream);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-fast);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        .section {
+            padding: var(--spacing-3xl) 0;
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: var(--spacing-2xl) 0;
+            }
+        }
+
+        /* ============================================
+           HEADER & NAVIGATION
+           ============================================ */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: transparent;
+            transition: background var(--transition-normal), box-shadow var(--transition-normal);
+        }
+
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow-md);
+        }
+
+        .header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-md) var(--spacing-md);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .logo__icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-water));
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo__text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo__title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            letter-spacing: 0.05em;
+        }
+
+        .logo__subtitle {
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+            letter-spacing: 0.1em;
+        }
+
+        .header.scrolled .logo__title {
+            color: var(--color-primary);
+        }
+
+        .nav {
+            display: none;
+        }
+
+        .nav__list {
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+
+        .nav__link {
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-white);
+            position: relative;
+            padding: var(--spacing-xs) 0;
+        }
+
+        .nav__link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: width var(--transition-normal);
+        }
+
+        .nav__link:hover::after {
+            width: 100%;
+        }
+
+        .header.scrolled .nav__link {
+            color: var(--color-text-dark);
+        }
+
+        .header__contact {
+            display: none;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .header__phone {
+            font-family: var(--font-heading);
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-white);
+        }
+
+        .header.scrolled .header__phone {
+            color: var(--color-primary);
+        }
+
+        .header__hours {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .header.scrolled .header__hours {
+            color: var(--color-text-light);
+        }
+
+        .mobile-toggle {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: var(--spacing-xs);
+            z-index: 1001;
+        }
+
+        .mobile-toggle span {
+            width: 28px;
+            height: 2px;
+            background: var(--color-white);
+            transition: var(--transition-fast);
+        }
+
+        .header.scrolled .mobile-toggle span {
+            background: var(--color-text-dark);
+        }
+
+        .mobile-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .mobile-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100vh;
+            background: var(--color-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-lg);
+            transition: right var(--transition-normal);
+            z-index: 999;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu__link {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-white);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity var(--transition-normal), transform var(--transition-normal);
+        }
+
+        .mobile-menu.active .mobile-menu__link {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (min-width: 992px) {
+            .nav {
+                display: block;
+            }
+            
+            .mobile-toggle {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: none;
+            }
+            
+            .header__contact {
+                display: flex;
+            }
+            
+            .header__inner {
+                padding: var(--spacing-sm) var(--spacing-md);
+            }
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-water) 100%);
+        }
+
+        .hero__bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        .hero__content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: var(--color-white);
+            padding: var(--spacing-md);
+            max-width: 900px;
+        }
+
+        .hero__eyebrow {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: var(--spacing-md);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.2s;
+        }
+
+        .hero__title {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.4s;
+        }
+
+        .hero__subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-weight: 300;
+            margin-bottom: var(--spacing-xl);
+            opacity: 0.9;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.6s;
+        }
+
+        .hero__cta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+            justify-content: center;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.8s;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--spacing-md) var(--spacing-xl);
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-normal);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn--primary {
+            background: var(--color-accent);
+            color: var(--color-white);
+        }
+
+        .btn--primary:hover {
+            background: #c49261;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn--outline {
+            background: transparent;
+            color: var(--color-white);
+            border: 2px solid var(--color-white);
+        }
+
+        .btn--outline:hover {
+            background: var(--color-white);
+            color: var(--color-primary);
+        }
+
+        .hero__scroll {
+            position: absolute;
+            bottom: var(--spacing-xl);
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--color-white);
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 1s;
+        }
+
+        .hero__scroll-text {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .hero__scroll-icon {
+            width: 24px;
+            height: 24px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(8px);
+            }
+            60% {
+                transform: translateY(4px);
+            }
+        }
+
+        /* ============================================
+           ABOUT SECTION
+           ============================================ */
+        .about {
+            background: var(--color-white);
+        }
+
+        .about__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-2xl);
+            align-items: center;
+        }
+
+        .about__images {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-md);
+        }
+
+        .about__image-wrapper {
+            position: relative;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+        }
+
+        .about__image-wrapper:first-child {
+            grid-row: span 2;
+        }
+
+        .about__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .about__image-wrapper:hover .about__image {
+            transform: scale(1.05);
+        }
+
+        .about__content {
+            padding: var(--spacing-lg);
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-accent);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .about__text {
+            color: var(--color-text-medium);
+            margin-bottom: var(--spacing-lg);
+            line-height: 1.8;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--color-sky);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-primary);
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            font-weight: 500;
+            color: var(--color-text-dark);
+        }
+
+        @media (min-width: 992px) {
+            .about__grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .about__content {
+                padding: 0;
+            }
+        }
+
+        /* ============================================
+           ROOMS SECTION
+           ============================================ */
+        .rooms {
+            background: var(--color-sky);
+        }
+
+        .rooms__header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto var(--spacing-2xl);
+        }
+
+        .rooms__description {
+            color: var(--color-text-medium);
+            line-height: 1.8;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        .room-card {
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+
+        .room-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .room-card__image-wrapper {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .room-card__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+
+        .room-card:hover .room-card__image {
+            transform: scale(1.08);
+        }
+
+        .room-card__badge {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            background: var(--color-accent);
+            color: var(--color-white);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: var(--radius-sm);
+        }
+
+        .room-card__content {
+            padding: var(--spacing-lg);
+        }
+
+        .room-card__title {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .room-card__description {
+            color: var(--color-text-medium);
+            font-size: 0.9375rem;
+            line-height: 1.7;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .room-card__amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .amenity-tag {
+            background: var(--color-sky);
+            color: var(--color-primary);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            font-size: 0.75rem;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+        }
+
+        .room-card__footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: var(--spacing-md);
+            border-top: 1px solid var(--color-sky);
+        }
+
+        .room-card__price {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .room-card__price span {
+            font-size: 0.875rem;
+            font-weight: 400;
+            color: var(--color-text-light);
+        }
+
+        .btn--small {
+            padding: var(--spacing-sm) var(--spacing-md);
+            font-size: 0.75rem;
+        }
+
+        @media (min-width: 768px) {
+            .rooms-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .rooms-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* ============================================
+           SERVICES SECTION
+           ============================================ */
+        .services {
+            background: var(--color-white);
+        }
+
+        .services__header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto var(--spacing-2xl);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .service-card {
+            text-align: center;
+            padding: var(--spacing-xl);
+            background: var(--color-cream);
+            border-radius: var(--radius-lg);
+            transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .service-card__icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--spacing-md);
+            background: linear-gradient(135deg, var(--color-primary), var(--color-water));
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 2rem;
+        }
+
+        .service-card__title {
+            font-size: 1.25rem;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .service-card__description {
+            color: var(--color-text-medium);
+            font-size: 0.9375rem;
+            line-height: 1.7;
+        }
+
+        /* ============================================
+           WAKEBOARDING BANNER
+           ============================================ */
+        .wakeboarding {
+            position: relative;
+            padding: var(--spacing-3xl) 0;
+            background: linear-gradient(135deg, var(--color-water) 0%, var(--color-primary) 100%);
+            overflow: hidden;
+        }
+
+        .wakeboarding__content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+            align-items: center;
+        }
+
+        .wakeboarding__text {
+            color: var(--color-white);
+        }
+
+        .wakeboarding__title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .wakeboarding__description {
+            font-size: 1.0625rem;
+            line-height: 1.8;
+            opacity: 0.95;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .wakeboarding__highlight {
+            display: inline-block;
+            background: var(--color-accent);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+        }
+
+        @media (min-width: 992px) {
+            .wakeboarding__content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* ============================================
+           BOOKING FORM SECTION
+           ============================================ */
+        .booking {
+            background: var(--color-cream);
+        }
+
+        .booking__wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--color-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: var(--spacing-xl);
+        }
+
+        .booking__header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-text-dark);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .form-input {
+            padding: var(--spacing-md);
+            border: 2px solid var(--color-sky);
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px rgba(45, 90, 74, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .form-submit {
+            width: 100%;
+            margin-top: var(--spacing-sm);
+        }
+
+        @media (min-width: 640px) {
+            .form-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .booking-form {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-submit {
+                grid-column: span 2;
+            }
+        }
+
+        /* ============================================
+           CONTACTS SECTION
+           ============================================ */
+        .contacts {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .contacts__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-2xl);
+        }
+
+        .contacts__info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-lg);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.1);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.25rem;
+        }
+
+        .contact-text {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 0.875rem;
+            opacity: 0.8;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .contact-value {
+            font-size: 1.125rem;
+            font-weight: 500;
+        }
+
+        .contact-value a {
+            color: var(--color-accent);
+            transition: color var(--transition-fast);
+        }
+
+        .contact-value a:hover {
+            color: var(--color-white);
+        }
+
+        .contacts__map {
+            height: 400px;
+            background: var(--color-sky);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        @media (min-width: 992px) {
+            .contacts__grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            background: var(--color-text-dark);
+            color: var(--color-white);
+            padding: var(--spacing-xl) 0 var(--spacing-lg);
+        }
+
+        .footer__grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .footer__brand {
+            max-width: 300px;
+        }
+
+        .footer__logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-white);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer__description {
+            font-size: 0.9375rem;
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        .footer__links {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .footer__link {
+            font-size: 0.9375rem;
+            opacity: 0.8;
+            transition: opacity var(--transition-fast);
+        }
+
+        .footer__link:hover {
+            opacity: 1;
+        }
+
+        .footer__bottom {
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+            text-align: center;
+            font-size: 0.875rem;
+            opacity: 0.6;
+        }
+
+        @media (min-width: 768px) {
+            .footer__grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .footer__bottom {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        /* ============================================
+           ANIMATIONS ON SCROLL
+           ============================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .text-center {
+            text-align: center;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header__inner">
+            <a href="#" class="logo">
+                <div class="logo__icon">У</div>
+                <div class="logo__text">
+                    <span class="logo__title">УСАДЬБА КАЛЯЗИН</span>
+                    <span class="logo__subtitle">Гостевой дом на Волге</span>
+                </div>
+            </a>
+
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li><a href="#about" class="nav__link">О нас</a></li>
+                    <li><a href="#rooms" class="nav__link">Номера</a></li>
+                    <li><a href="#services" class="nav__link">Услуги</a></li>
+                    <li><a href="#wakeboarding" class="nav__link">Вейкбординг</a></li>
+                    <li><a href="#contacts" class="nav__link">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <div class="header__contact">
+                <a href="tel:+79777630372" class="header__phone">+7 (977) 763-03-72</a>
+                <span class="header__hours">Ежедневно 8:00 – 00:00</span>
+            </div>
+
+            <button class="mobile-toggle" aria-label="Меню" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#about" class="mobile-menu__link" style="--i:1">О нас</a>
+        <a href="#rooms" class="mobile-menu__link" style="--i:2">Номера</a>
+        <a href="#services" class="mobile-menu__link" style="--i:3">Услуги</a>
+        <a href="#wakeboarding" class="mobile-menu__link" style="--i:4">Вейкбординг</a>
+        <a href="#contacts" class="mobile-menu__link" style="--i:5">Контакты</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Crect fill='%232D5A4A' width='1920' height='1080'/%3E%3C/svg%3E" alt="Вид на Волгу" class="hero__bg" loading="eager">
+        
+        <div class="hero__content">
+            <p class="hero__eyebrow">Тверская область • Берег Волги</p>
+            <h1 class="hero__title">Гостевой дом «Усадьба»</h1>
+            <p class="hero__subtitle">Премиальный отдых в гармонии с природой. Роскошные номера, изысканный ресторан, спа-комплекс и активный отдых на воде.</p>
+            
+            <div class="hero__cta">
+                <a href="#booking" class="btn btn--primary">Забронировать</a>
+                <a href="#rooms" class="btn btn--outline">Выбрать номер</a>
+            </div>
+        </div>
+
+        <div class="hero__scroll">
+            <span class="hero__scroll-text">Листайте вниз</span>
+            <svg class="hero__scroll-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="about__grid">
+                <div class="about__images reveal">
+                    <div class="about__image-wrapper">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600'%3E%3Crect fill='%234A7C6B' width='400' height='600'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='24'%3EГлавное здание%3C/text%3E%3C/svg%3E" alt="Главное здание усадьбы" class="about__image" loading="lazy">
+                    </div>
+                    <div class="about__image-wrapper">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%235B8A9F' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='24'%3EРесторан%3C/text%3E%3C/svg%3E" alt="Ресторан" class="about__image" loading="lazy">
+                    </div>
+                    <div class="about__image-wrapper">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%238B7355' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='24'%3EСауна с бассейном%3C/text%3E%3C/svg%3E" alt="Сауна с бассейном" class="about__image" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="about__content reveal">
+                    <span class="section-label">Добро пожаловать</span>
+                    <h2 class="section-title">Самый комфортный отдых у нас</h2>
+                    
+                    <p class="about__text">
+                        Устали от шумной городской жизни и мечтаете о комфортном, спокойном отдыхе в тихом месте? 
+                        Тогда вам к нам! Гостевой дом «Усадьба» — это целый комплекс услуг, которые позволяют 
+                        отдохнуть комфортно и полюбоваться красотами местной природы. Отдых на любой вкус и кошелёк!
+                    </p>
+
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                                </svg>
+                            </div>
+                            <span class="feature-text">Гостиница</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                                </svg>
+                            </div>
+                            <span class="feature-text">Гостевые дома</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                                </svg>
+                            </div>
+                            <span class="feature-text">Ресторан</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
+                                </svg>
+                            </div>
+                            <span class="feature-text">Сауна с бассейном</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section class="section rooms" id="rooms">
+        <div class="container">
+            <div class="rooms__header reveal">
+                <span class="section-label">Размещение</span>
+                <h2 class="section-title">Наши номера</h2>
+                <p class="rooms__description">
+                    Винтаж и классика – это основные черты главного гостевого дома. Здесь элементы роскоши 
+                    прекрасно соседствуют с французским Провансом. Эксклюзивный дизайн интерьера сделал 
+                    этот дом излюбленным местом профессиональных фотографов.
+                </p>
+            </div>
+
+            <div class="rooms-grid">
+                <!-- Standard Room -->
+                <article class="room-card reveal">
+                    <div class="room-card__image-wrapper">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23E8F1F5' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%232D5A4A' font-size='24'%3EСтандарт%3C/text%3E%3C/svg%3E" alt="Номер Стандарт" class="room-card__image" loading="lazy">
+                        <span class="room-card__badge">1-2 этаж</span>
+                    </div>
+                    <div class="room-card__content">
+                        <h3 class="room-card__title">Номер Стандарт</h3>
+                        <p class="room-card__description">
+                            Уютные номера оформлены в персиковых или салатовых тонах. Две односпальные кровати 
+                            и дополнительное спальное место. Оборудованы всем необходимым для проживания.
+                        </p>
+                        <div class="room-card__amenities">
+                            <span class="amenity-tag">Ванная комната</span>
+                            <span class="amenity-tag">TV</span>
+                            <span class="amenity-tag">Кондиционер</span>
+                            <span class="amenity-tag">Wi-Fi</span>
+                        </div>
+                        <div class="room-card__footer">
+                            <span class="room-card__price">от 3 500 ₽ <span>/ ночь</span></span>
+                            <a href="#booking" class="btn btn--primary btn--small">Забронировать</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Lux Room -->
+                <article class="room-card reveal">
+                    <div class="room-card__image-wrapper">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23D4A574' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='24'%3EЛюкс%3C/text%3E%3C/svg%3E" alt="Номер Люкс" class="room-card__image" loading="lazy">
+                        <span class="room-card__badge">Вид на реку</span>
+                    </div>
+                    <div class="room-card__content">
+                        <h3 class="room-card__title">Номер Люкс</h3>
+                        <p class="room-card__description">
+                            Две просторные комнаты в стиле Рустик. Гармоничное сочетание природных материалов 
+                            и элементов технического прогресса. Для отдыха семьёй или деловых поездок.
+                        </p>
+                        <div class="room-card__amenities">
+                            <span class="amenity-tag">2 комнаты</span>
+                            <span class="amenity-tag">Вид на Волгу</span>
+                            <span class="amenity-tag">TV</span>
+                            <span class="amenity-tag">Кондиционер</span>
+                        </div>
+                        <div class="room-card__footer">
+                            <span class="room-card__price">от 5 500 ₽ <span>/ ночь</span></span>
+                            <a href="#booking" class="btn btn--primary btn--small">Забронировать</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Comfort Room -->
+                <article class="room-card reveal">
+                    <div class="room-card__image-wrapper">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%234A7C6B' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='24'%3EКомфорт%3C/text%3E%3C/svg%3E" alt="Номер повышенной комфортности" class="room-card__image" loading="lazy">
+                        <span class="room-card__badge">Баня</span>
+                    </div>
+                    <div class="room-card__content">
+                        <h3 class="room-card__title">Повышенной комфортности</h3>
+                        <p class="room-card__description">
+                            На втором этаже банного комплекса. Стиль Рустик. Частичный вид на реку или во двор. 
+                            Всё необходимое для комфортного проживания.
+                        </p>
+                        <div class="room-card__amenities">
+                            <span class="amenity-tag">Диван</span>
+                            <span class="amenity-tag">TV</span>
+                            <span class="amenity-tag">Кондиционер</span>
+                            <span class="amenity-tag">Доступ к бане</span>
+                        </div>
+                        <div class="room-card__footer">
+                            <span class="room-card__price">от 4 500 ₽ <span>/ ночь</span></span>
+                            <a href="#booking" class="btn btn--primary btn--small">Забронировать</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- De-Luxe Room -->
+                <article class="room-card reveal">
+                    <div class="room-card__image-wrapper">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%238B7355' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='24'%3EДе-Люкс%3C/text%3E%3C/svg%3E" alt="Номер Де-Люкс" class="room-card__image" loading="lazy">
+                        <span class="room-card__badge">Premium</span>
+                    </div>
+                    <div class="room-card__content">
+                        <h3 class="room-card__title">Номер Де-Люкс</h3>
+                        <p class="room-card__description">
+                            Винтаж и классика, элементы роскоши и французский Прованс. Идеально для молодожёнов. 
+                            Номер невесты с видом на реку, номер жениха с видом во двор.
+                        </p>
+                        <div class="room-card__amenities">
+                            <span class="amenity-tag">Эксклюзив</span>
+                            <span class="amenity-tag">Вид на Волгу</span>
+                            <span class="amenity-tag">TV</span>
+                            <span class="amenity-tag">Кондиционер</span>
+                        </div>
+                        <div class="room-card__footer">
+                            <span class="room-card__price">от 7 500 ₽ <span>/ ночь</span></span>
+                            <a href="#booking" class="btn btn--primary btn--small">Забронировать</a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section services" id="services">
+        <div class="container">
+            <div class="services__header reveal">
+                <span class="section-label">Для вашего комфорта</span>
+                <h2 class="section-title">Наши услуги</h2>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="service-card__icon">🍽️</div>
+                    <h3 class="service-card__title">Ресторан</h3>
+                    <p class="service-card__description">
+                        Светлый, уютный и стильный ресторан оснащён системой караоке, баром. 
+                        Позволяет как активно провести время, так и скоротать уютный вечерок в душевной компании.
+                    </p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-card__icon">🧖</div>
+                    <h3 class="service-card__title">Сауна с бассейном</h3>
+                    <p class="service-card__description">
+                        Финская парная и бассейн на первом этаже гостевого дома. Бревенчатые стены 
+                        создают особый колорит и благотворно влияют на сон и здоровье.
+                    </p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-card__icon">🎉</div>
+                    <h3 class="service-card__title">Банкетный зал</h3>
+                    <p class="service-card__description">
+                        Проведение свадеб, юбилеев и корпоративных мероприятий. Индивидуальный подход 
+                        к организации вашего праздника.
+                    </p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-card__icon">🎣</div>
+                    <h3 class="service-card__title">Рыбалка</h3>
+                    <p class="service-card__description">
+                        Рыбалка на Волге — отличное развлечение для любителей активного отдыха. 
+                        Богатые уловы гарантированы!
+                    </p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-card__icon">⛵</div>
+                    <h3 class="service-card__title">Прогулки на катере</h3>
+                    <p class="service-card__description">
+                        Головокружительные прогулки на спортивном катере по Волге. 
+                        Незабываемые впечатления и красивые фото гарантированы.
+                    </p>
+                </div>
+
+                <div class="service-card reveal">
+                    <div class="service-card__icon">🏂</div>
+                    <h3 class="service-card__title">Аренда инвентаря</h3>
+                    <p class="service-card__description">
+                        Вейкборд, сабсёрф, снегоходы, лыжи, сноуборд — всё для активного отдыха 
+                        в любое время года.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wakeboarding Banner -->
+    <section class="wakeboarding" id="wakeboarding">
+        <div class="container">
+            <div class="wakeboarding__content">
+                <div class="wakeboarding__text reveal">
+                    <span class="wakeboarding__highlight">Активный отдых</span>
+                    <h2 class="wakeboarding__title">Вейкбординг на Волге</h2>
+                    <p class="wakeboarding__description">
+                        Вы катаетесь на белоснежном катере по Волге, вокруг друзья, и вы на вейкборде 
+                        с экшн-камерой снимаете видео — очень круто!
+                    </p>
+                    <p class="wakeboarding__description">
+                        <strong>А ещё опытным путём установлено:</strong> 15 минут катания на вейкборде = 1,5 часа на фитнесе. 
+                        Так что подумайте, потеть ли в спортзале в душном городе или дать сет на вейке в Тверской области.
+                    </p>
+                    <a href="http://wakeboardingcenter.ru" target="_blank" rel="noopener" class="btn btn--outline" style="margin-top: var(--spacing-md);">
+                        Узнать подробнее
+                    </a>
+                </div>
+                <div class="wakeboarding__image reveal">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect fill='%235B8A9F' width='600' height='400'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='28'%3EВейкбординг на Волге%3C/text%3E%3C/svg%3E" alt="Вейкбординг" style="border-radius: var(--radius-lg); width: 100%;" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form -->
+    <section class="section booking" id="booking">
+        <div class="container">
+            <div class="booking__wrapper reveal">
+                <div class="booking__header">
+                    <span class="section-label">Бронирование</span>
+                    <h2 class="section-title">Забронируйте прямо сейчас</h2>
+                </div>
+
+                <form class="booking-form" id="bookingForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkIn" class="form-label">Дата заезда *</label>
+                            <input type="date" id="checkIn" name="checkIn" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkOut" class="form-label">Дата выезда *</label>
+                            <input type="date" id="checkOut" name="checkOut" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="guests" class="form-label">Количество гостей</label>
+                            <select id="guests" name="guests" class="form-input">
+                                <option value="1">1 гость</option>
+                                <option value="2" selected>2 гостя</option>
+                                <option value="3">3 гостя</option>
+                                <option value="4">4 гостя</option>
+                                <option value="5">5 гостей</option>
+                                <option value="6+">6+ гостей</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="roomType" class="form-label">Тип номера</label>
+                            <select id="roomType" name="roomType" class="form-input">
+                                <option value="">Не выбрано</option>
+                                <option value="standard">Стандарт</option>
+                                <option value="lux">Люкс</option>
+                                <option value="comfort">Повышенной комфортности</option>
+                                <option value="deluxe">Де-Люкс</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Ваше имя *</label>
+                            <input type="text" id="name" name="name" class="form-input" placeholder="Иван Иванов" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Телефон *</label>
+                            <input type="tel" id="phone" name="phone" class="form-input" placeholder="+7 (___) ___-__-__" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary form-submit">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts Section -->
+    <section class="section contacts" id="contacts">
+        <div class="container">
+            <div class="contacts__header reveal" style="text-align: center; margin-bottom: var(--spacing-2xl);">
+                <span class="section-label" style="color: var(--color-accent);">Свяжитесь с нами</span>
+                <h2 class="section-title" style="color: var(--color-white);">Контакты</h2>
+            </div>
+
+            <div class="contacts__grid">
+                <div class="contacts__info reveal">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <p class="contact-label">Адрес</p>
+                            <p class="contact-value">г. Калязин, ул. Коммунистическая, дом 1<br>Тверская область</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div class="contact-text">
+                            <p class="contact-label">Телефон</p>
+                            <p class="contact-value"><a href="tel:+79777630372">+7 (977) 763-03-72</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div class="contact-text">
+                            <p class="contact-label">Режим работы</p>
+                            <p class="contact-value">Ежедневно с 8:00 до 00:00</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💒</div>
+                        <div class="contact-text">
+                            <p class="contact-label">Достопримечательности</p>
+                            <p class="contact-value" style="font-size: 0.9375rem;">Главные достопримечательности в шаговой доступности. 
+                            Соборы, история и архитектура древнего Калязина — в 15 минутах ходьбы.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contacts__map reveal">
+                    <iframe src="https://yandex.ru/map-widget/v1/?ll=37.616685%2C57.400294&mode=search&ol=geo&ouri=ymapsbm1%3A%2F%2Fgeo%3Fdata%3DCgg1NjcxMzQxNRJK0KDQvtGB0YHQuNGPLCDQmNCw0YHQui4g0JrRgNCw0YHQvdC40Lkg0L_QvtGA0L7RgdC_0LXRgtC10YDQsdGD0YDQsywg0YPQuy4gMSIKDXqkQkIVh25WQg%2C%2C&z=16.63" width="100%" height="100%" frameborder="0" allowfullscreen="true" style="position:relative;" title="Карта"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <h3 class="footer__logo">УСАДЬБА КАЛЯЗИН</h3>
+                    <p class="footer__description">
+                        Премиальный отдых на берегу Волги. Гостиница, гостевые дома, ресторан, 
+                        сауна с бассейном и активный отдых для всей семьи.
+                    </p>
+                </div>
+
+                <div class="footer__links">
+                    <h4 style="font-size: 1rem; margin-bottom: var(--spacing-sm);">Навигация</h4>
+                    <a href="#about" class="footer__link">О нас</a>
+                    <a href="#rooms" class="footer__link">Номера</a>
+                    <a href="#services" class="footer__link">Услуги</a>
+                    <a href="#contacts" class="footer__link">Контакты</a>
+                </div>
+
+                <div class="footer__links">
+                    <h4 style="font-size: 1rem; margin-bottom: var(--spacing-sm);">Услуги</h4>
+                    <a href="#services" class="footer__link">Ресторан</a>
+                    <a href="#services" class="footer__link">Сауна и бассейн</a>
+                    <a href="#wakeboarding" class="footer__link">Вейкбординг</a>
+                    <a href="#services" class="footer__link">Проведение свадеб</a>
+                </div>
+            </div>
+
+            <div class="footer__bottom">
+                <p>&copy; 2024 Гостевой дом «Усадьба». Все права защищены.</p>
+                <p>г. Калязин, ул. Коммунистическая, дом 1</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // ============================================
+        // DOM Elements
+        // ============================================
+        const header = document.getElementById('header');
+        const mobileToggle = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-menu__link');
+        const bookingForm = document.getElementById('bookingForm');
+        const revealElements = document.querySelectorAll('.reveal');
+
+        // ============================================
+        // Header Scroll Effect
+        // ============================================
+        function handleHeaderScroll() {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        }
+
+        window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+
+        // ============================================
+        // Mobile Menu Toggle
+        // ============================================
+        function toggleMobileMenu() {
+            mobileToggle.classList.toggle('active');
+            mobileMenu.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        }
+
+        mobileToggle.addEventListener('click', toggleMobileMenu);
+
+        // Close mobile menu on link click
+        mobileLinks.forEach((link, index) => {
+            link.addEventListener('click', () => {
+                setTimeout(() => {
+                    mobileToggle.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                }, 300 + (index * 50));
+            });
+        });
+
+        // ============================================
+        // Reveal on Scroll Animation
+        // ============================================
+        function revealOnScroll() {
+            const triggerBottom = window.innerHeight * 0.85;
+
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                
+                if (elementTop < triggerBottom) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', revealOnScroll, { passive: true });
+        revealOnScroll(); // Initial check
+
+        // ============================================
+        // Smooth Scroll for Anchor Links
+        // ============================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerHeight = header.offsetHeight;
+                    const targetPosition = targetElement.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ============================================
+        // Booking Form Handler
+        // ============================================
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const formData = new FormData(this);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Validate dates
+            if (new Date(data.checkIn) >= new Date(data.checkOut)) {
+                alert('Дата выезда должна быть позже даты заезда');
+                return;
+            }
+            
+            // Here you would typically send the data to your backend
+            console.log('Booking request:', data);
+            
+            // Show success message
+            alert('Спасибо за заявку! Мы свяжемся с вами в ближайшее время для подтверждения бронирования.');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // ============================================
+        // Phone Input Mask
+        // ============================================
+        const phoneInput = document.getElementById('phone');
+        
+        phoneInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            
+            if (value.length > 0) {
+                if (value[0] === '7' || value[0] === '8') {
+                    value = value.slice(1);
+                }
+                
+                let formatted = '+7';
+                if (value.length > 0) formatted += ' (' + value.slice(0, 3);
+                if (value.length > 3) formatted += ') ' + value.slice(3, 6);
+                if (value.length > 6) formatted += '-' + value.slice(6, 8);
+                if (value.length > 8) formatted += '-' + value.slice(8, 10);
+                
+                e.target.value = formatted;
+            }
+        });
+
+        // ============================================
+        // Set Minimum Date for Check-in (today)
+        // ============================================
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('checkIn').setAttribute('min', today);
+        document.getElementById('checkOut').setAttribute('min', today);
+
+        // Update checkout min date when checkin changes
+        document.getElementById('checkIn').addEventListener('change', function() {
+            document.getElementById('checkOut').setAttribute('min', this.value);
+        });
+
+        // ============================================
+        // Intersection Observer for Better Performance
+        // ============================================
+        if ('IntersectionObserver' in window) {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            revealElements.forEach(element => {
+                revealObserver.observe(element);
+            });
+        }
+
+        // ============================================
+        // Lazy Loading Images
+        // ============================================
+        if ('loading' in HTMLImageElement.prototype) {
+            const images = document.querySelectorAll('img[loading="lazy"]');
+            images.forEach(img => {
+                img.src = img.dataset.src || img.src;
+            });
+        }
+
+        // ============================================
+        // Parallax Effect for Hero
+        // ============================================
+        const heroBg = document.querySelector('.hero__bg');
+        
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            if (scrolled < window.innerHeight && heroBg) {
+                heroBg.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        }, { passive: true });
+
+        console.log('✅ Усадьба Калязин — сайт загружен успешно');
+    </script>
+</body>
+</html>
